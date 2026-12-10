@@ -139,6 +139,7 @@
 #include "plugin/transformations/reduce_fc_dimensions.hpp"
 #include "plugin/transformations/remove_fq_before_dw_conv.hpp"
 #include "plugin/transformations/sink_reshape.hpp"
+#include "plugin/transformations/megakernel_fusion.hpp"
 #include "plugin/transformations/transpose_fusion.hpp"
 #include "plugin/transformations/sdpa_transpose_fusion.hpp"
 #include "plugin/transformations/unsqueeze_broadcast_reshape_matmul_fusion.hpp"
@@ -2069,6 +2070,10 @@ void TransformationsPipeline::apply(std::shared_ptr<ov::Model> func) {
         manager.register_pass<ov::intel_gpu::OptimizeSubsequentReshapes>();
 
         manager.register_pass<ov::intel_gpu::SinkReshape>();
+
+        if (const size_t megakernel_mode = GPU_DEBUG_VALUE_OR(config.get_megakernel_mode(), 0); megakernel_mode != 0) {
+            manager.register_pass<ov::intel_gpu::MegaKernelFusion>(megakernel_mode);
+        }
 
         if (device_info.supports_immad && config.get_use_onednn()) {
             const bool asymmetric_dyn_quant = config.get_asym_dynamic_quantization();

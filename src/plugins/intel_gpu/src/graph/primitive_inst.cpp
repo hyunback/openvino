@@ -328,8 +328,10 @@ void primitive_inst::update_shape() {
     }
     bool input_shape_changed = false;
     for (size_t i = 0; i < _deps.size(); i++) {
+        if (_deps[i].first->is_constant())
+            continue;
         auto idx = _deps[i].second;
-        auto new_shape = _deps[i].first->_impl_params->get_output_layout(idx);
+        const auto& new_shape = _deps[i].first->_impl_params->get_output_layout(idx);
         if (_impl_params->get_input_layout(i) != new_shape) {
             GPU_DEBUG_TRACE_DETAIL << id() << ": update shape dep [" << i << "] : " << _deps[i].first->id()
                                    << " was: " << _impl_params->get_input_layout(i).to_short_string() << " now: " << new_shape.to_short_string() << std::endl;

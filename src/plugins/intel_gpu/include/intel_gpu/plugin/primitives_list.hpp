@@ -344,3 +344,4 @@ REGISTER_FACTORY(internal, QSAIndexer);
 REGISTER_FACTORY(internal, QSAIndexerInPlace);
 REGISTER_FACTORY(internal, PagedSparseAttention);
 REGISTER_FACTORY(internal, SparseSDPA);
+REGISTER_FACTORY(internal, MegaKernel);

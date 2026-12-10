@@ -187,6 +187,7 @@ REGISTER_IMPLS(msda);
 REGISTER_IMPLS(vl_sdpa);
 REGISTER_IMPLS(moe_3gemm_fused_compressed);
 REGISTER_IMPLS(moe_router_fused);
+REGISTER_IMPLS(megakernel);
 REGISTER_IMPLS(moe_mask_gen);
 REGISTER_IMPLS(moe_mask_gen_reshape);
 REGISTER_IMPLS(moe_gemm);

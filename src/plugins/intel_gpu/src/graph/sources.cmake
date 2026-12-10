@@ -169,6 +169,7 @@ set(GPU_GRAPH_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/include/matrix_nms_inst.h
     ${CMAKE_CURRENT_LIST_DIR}/include/memory_accessor.hpp
     ${CMAKE_CURRENT_LIST_DIR}/include/memory_dependency_set.h
+    ${CMAKE_CURRENT_LIST_DIR}/include/megakernel_inst.h
     ${CMAKE_CURRENT_LIST_DIR}/include/mlir_primitive_inst.h
     ${CMAKE_CURRENT_LIST_DIR}/include/moe_3gemm_fused_inst.h
     ${CMAKE_CURRENT_LIST_DIR}/include/moe_gather_inst.h
@@ -261,6 +262,7 @@ set(GPU_GRAPH_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/lstm_seq.cpp
     ${CMAKE_CURRENT_LIST_DIR}/matrix_nms.cpp
     ${CMAKE_CURRENT_LIST_DIR}/mlir_primitive.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/megakernel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/moe_3gemm_fused.cpp
     ${CMAKE_CURRENT_LIST_DIR}/moe_gather.cpp
     ${CMAKE_CURRENT_LIST_DIR}/moe_gemm.cpp
@@ -331,6 +333,7 @@ set(GPU_GRAPH_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/registry/lora_impls.cpp
     ${CMAKE_CURRENT_LIST_DIR}/registry/lstm_cell_impls.cpp
     ${CMAKE_CURRENT_LIST_DIR}/registry/lstm_seq_impls.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/registry/megakernel_impls.cpp
     ${CMAKE_CURRENT_LIST_DIR}/registry/mlir_primitive_impls.cpp
     ${CMAKE_CURRENT_LIST_DIR}/registry/moe_3gemm_swiglu_impls.cpp
     ${CMAKE_CURRENT_LIST_DIR}/registry/moe_gather_impls.cpp
